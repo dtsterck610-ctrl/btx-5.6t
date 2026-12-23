@@ -20,6 +20,14 @@ EXPECTED_NONCE_RANGE = "0000000000000000ffffffffffffffff"
 DEFAULT_MATURITY_BLOCKS = 110
 WALLET_NAME = "m7_pool"
 DEFAULT_RPC_CLIENT_TIMEOUT_SECONDS = 120
+# Mainnet's Epoch A rules: v4 and RC at one height, DRLT off. With the default
+# regtest heights the node defers block 100 until ExactReplay and stays at 99.
+REGTEST_ARGS = [
+    "-test=matmulstrict",
+    "-regtestrcheight=100",
+    "-regtestdrltheight=2147483647",
+    "-regtestmatmulltsealaspow=0",
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -459,7 +467,7 @@ def main() -> int:
                 "-printtoconsole=0",
             ]
             if args.chain == "regtest":
-                daemon_cmd.append("-test=matmulstrict")
+                daemon_cmd += REGTEST_ARGS
             else:
                 # Avoid IBD gating for isolated local testnet template checks.
                 daemon_cmd.append("-maxtipage=999999999")

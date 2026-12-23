@@ -373,10 +373,19 @@ assign_ports() {
   return 1
 }
 
+# Mainnet's Epoch A rules: v4 and RC at one height, DRLT off. With the default
+# regtest heights the node defers block 100 until ExactReplay and stays at 99.
+REGTEST_ARGS=(
+  -test=matmulstrict
+  -regtestrcheight=100
+  -regtestdrltheight=2147483647
+  -regtestmatmulltsealaspow=0
+)
+
 start_nodes() {
   "${BITCOIND_BIN}" \
     -regtest \
-    -test=matmulstrict \
+    "${REGTEST_ARGS[@]}" \
     -autoshieldcoinbase=0 \
     -server=1 \
     -listen=1 \
@@ -395,7 +404,7 @@ start_nodes() {
 
   "${BITCOIND_BIN}" \
     -regtest \
-    -test=matmulstrict \
+    "${REGTEST_ARGS[@]}" \
     -autoshieldcoinbase=0 \
     -server=1 \
     -listen=1 \
