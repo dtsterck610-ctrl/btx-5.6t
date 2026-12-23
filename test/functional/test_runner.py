@@ -770,6 +770,7 @@ BTX_BASE_SCRIPTS = [
     'feature_atlas_operation_templates.py --descriptors',
     'feature_torcontrol.py',
     'feature_btx_block_capacity.py --descriptors',
+    'mining_submitblock_large_block.py --descriptors',
     'feature_btx_subsidy_schedule.py',
     'feature_btx_fast_mining_phase.py',
     'feature_btx_genesis_readiness.py',
